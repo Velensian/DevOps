@@ -14,3 +14,10 @@ jobs:
       - name: Форматы файлов в Konspect
         run: |
           ! find Konspect -type f ! -name '*.md' | grep .
+  check_secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Проверка на секрет
+        run |
+          ! git ls-files | grep -x '\.env' 
