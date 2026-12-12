@@ -20,4 +20,4 @@ jobs:
       - uses: actions/checkout@v4
       - name: Проверка на секрет
         run: |
-          ! git ls-files | grep -x '\.env' 
+          ! git ls-files | grep -E ‘^|/\.env$’
