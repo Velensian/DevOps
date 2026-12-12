@@ -4,12 +4,13 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions:checkout@v4
+      - uses: actions/checkout@v4
       - name: Синтаксис скрипта
-      run: bash -n scripts/check.sh
+        run: bash -n scripts/check.sh
   check_konspect:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions:checkout@v4
+      - uses: actions/checkout@v4
       - name: Форматы файлов в Konspect
-      run: bash ! find Konspect -type f ! -name '*.md' | grep .
+        run: |
+          ! find Konspect -type f ! -name '*.md' | grep .
