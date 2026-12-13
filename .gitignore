@@ -1,0 +1,6 @@
+nohup.out
+exit
+*.log
+__pycache__/
+
+.env
