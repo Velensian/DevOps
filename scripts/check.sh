@@ -1,8 +1,9 @@
 #!/bin/bash
 echo "Проверяю папку $1"
 if ls "$1"; then 
-	ls "$1"
-echo "Код: $?"
+	echo "Папка '$1' доступна"
+	exit 0
 else
 	echo "Ошибка"
+	exit 1
 fi
