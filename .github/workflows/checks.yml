@@ -6,7 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Синтаксис скрипта
-        run: bash -n scripts/check.sh
+        run: bash -n practice/scripts/check.sh
   check_konspect:
     runs-on: ubuntu-latest
     steps:
@@ -26,6 +26,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Подстановка значений в compose
-        working-directory: Docker/compose-app
+        working-directory: practice/Docker/compose-app
         run: |
           docker compose --env-file .env.example config -q
