@@ -21,3 +21,11 @@ jobs:
       - name: Проверка на секрет
         run: |
           ! git ls-files | grep -E '(^|/)\.env$'
+  check_compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Подстановка значений в compose
+        working-directory: Docker/compose-app
+        run: |
+          docker compose --env-file .env.example config -q
