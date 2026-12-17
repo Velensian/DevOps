@@ -29,3 +29,18 @@ jobs:
         working-directory: practice/Docker/compose-app
         run: |
           docker compose --env-file .env.example config -q
+  build_app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Сборка app
+        run: |
+          docker build -t app practice/Docker/app
+  build_compose_app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Сборка compose-app
+        run: |
+          docker build -t compose-app practice/Docker/compose-app
+
