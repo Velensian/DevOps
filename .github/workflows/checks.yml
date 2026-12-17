@@ -4,27 +4,27 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Синтаксис скрипта
         run: bash -n practice/scripts/check.sh
   check_konspect:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Форматы файлов в Konspect
         run: |
           ! find Konspect -type f ! -name '*.md' | grep .
   check_secrets:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Проверка на секрет
         run: |
           ! git ls-files | grep -E '(^|/)\.env$'
   check_compose:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Подстановка значений в compose
         working-directory: practice/Docker/compose-app
         run: |
@@ -32,14 +32,14 @@ jobs:
   build_app:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Сборка app
         run: |
           docker build -t app practice/Docker/app
   build_compose_app:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Сборка compose-app
         run: |
           docker build -t compose-app practice/Docker/compose-app
