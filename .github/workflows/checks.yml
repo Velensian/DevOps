@@ -43,4 +43,16 @@ jobs:
       - name: Сборка compose-app
         run: |
           docker build -t compose-app practice/Docker/compose-app
-
+  publish_app:
+    needs: [check, check_konspect, check_secrets, check_compose, build_app, build_compose_app]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: CD пуш app
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker build -t ghcr.io/velensian/devops-app:${{ github.sha }} practice/Docker/app
+          docker push ghcr.io/velensian/devops-app:${{ github.sha }}
