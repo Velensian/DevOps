@@ -45,6 +45,7 @@ jobs:
           docker build -t compose-app practice/Docker/compose-app
   publish_app:
     needs: [check, check_konspect, check_secrets, check_compose, build_app, build_compose_app]
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
