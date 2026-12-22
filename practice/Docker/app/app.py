@@ -4,6 +4,6 @@ app = Flask(__name__)
 
 @app.route("/")
 def hello():
-    return "Hello from Docker! V2\n"
+    return "Hello from Docker! V4\n"
 
 app.run(host="0.0.0.0", port=8000)
