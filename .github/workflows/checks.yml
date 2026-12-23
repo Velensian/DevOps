@@ -55,5 +55,11 @@ jobs:
       - name: CD пуш app
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-          docker build -t ghcr.io/velensian/devops-app:${{ github.sha }} practice/Docker/app
+          docker build \
+          -t ghcr.io/velensian/devops-app:${{ github.sha }} \
+          -t ghcr.io/velensian/devops-app:latest  \
+          practice/Docker/app
           docker push ghcr.io/velensian/devops-app:${{ github.sha }}
+          docker push ghcr.io/velensian/devops-app:latest
+
+
