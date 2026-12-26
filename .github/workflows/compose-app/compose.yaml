@@ -1,0 +1,14 @@
+name: compose
+on: push
+jobs:
+  config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@V5
+      - name: Проверка compose-app compose.yaml
+        run: |
+          docker compose --env-file .env.example config -q
+
+
+
+
