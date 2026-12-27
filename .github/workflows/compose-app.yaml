@@ -3,10 +3,11 @@ on: push
 jobs:
   config:
     runs-on: ubuntu-latest
-    working-directory: /compose-app
     steps:
       - uses: actions/checkout@v5
       - name: Проверка compose-app compose.yaml
+        working-directory: practice/Docker/compose-app
+        shell: bash
         run: |
           docker compose --env-file .env.example config -q
 
