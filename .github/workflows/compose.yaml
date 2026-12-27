@@ -3,8 +3,9 @@ on: push
 jobs:
   config:
     runs-on: ubuntu-latest
+    working_dir: /compose-app
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Проверка compose-app compose.yaml
         run: |
           docker compose --env-file .env.example config -q
