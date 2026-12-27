@@ -3,7 +3,7 @@ on: push
 jobs:
   config:
     runs-on: ubuntu-latest
-    working_dir: /compose-app
+    working-directory: /compose-app
     steps:
       - uses: actions/checkout@v5
       - name: Проверка compose-app compose.yaml
