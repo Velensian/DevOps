@@ -13,7 +13,7 @@ jobs:
   no_dev_aerver:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checout@v5
+      - uses: actions/checkout@v5
       - name: Проверка Flask в Dockerfile
         run: |
           ! grep "app.py" practice/Docker/compose-app/Dockerfile
