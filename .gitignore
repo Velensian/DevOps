@@ -4,3 +4,6 @@ exit
 __pycache__/
 
 .env
+nginx/certs/key.pem
+*.pem
+**/*.pem
