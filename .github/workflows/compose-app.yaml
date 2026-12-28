@@ -30,7 +30,8 @@ jobs:
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
           docker build \
-          -t ghcr.io/velensian/compose-app:${{ github.sha }} \
-          -t ghcr.io/velensian/compose-app:latest
-          docker push ghcr.io/velensian/compose-app:${{ github.sha }}
-          docker push ghcr.io/velensian/compose-app:latest
+          -t ghcr.io/velensian/devops-compose-app:${{ github.sha }} \
+          -t ghcr.io/velensian/devops-compose-app:latest \
+          practice/Docker/compose-app
+          docker push ghcr.io/velensian/devops-compose-app:${{ github.sha }}
+          docker push ghcr.io/velensian/devops-compose-app:latest
